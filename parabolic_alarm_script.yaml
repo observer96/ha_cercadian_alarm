@@ -22,7 +22,7 @@ fields:
     selector:
       color_temp:
         unit: kelvin
-        min: 2500
+        min: 2205
         max: 6500
     default: 2500
     name: Warmest Kelvin
@@ -91,10 +91,6 @@ sequence:
               value_template: "{{ is_state(target_light, 'off') }}"
             - condition: template
               value_template: "{{ state_attr(target_light, 'brightness') >= max_brightness }}"
-            - condition: template
-              value_template: >-
-                {{ state_attr(target_light, 'color_temp_kelvin') >=
-                target_kelvin }}
             - condition: template
               value_template: >-
                 {{ (((as_timestamp(now()) - start_time) / individual_step) |
